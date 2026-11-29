@@ -155,7 +155,6 @@ html,body{height:100%;background:var(--ink);color:var(--bone);overflow:hidden;
 
 <div class="tag br">нажми на фото,<br>чтобы рассмотреть</div>
 
-<div class="note" id="note">ты моё самое любимое ♡</div>
 
 <div class="stage" id="stage">
   <div class="tilt">
@@ -258,9 +257,8 @@ audio.addEventListener("timeupdate", ()=>{
   $("#cur").textContent = fmt(audio.currentTime);
   const p = audio.currentTime / (audio.duration||1);
   bars.forEach((b,i)=> b.classList.toggle("on", i/BARS < p));
-  if (p > .5) $("#note").classList.add("show");
 });
-audio.addEventListener("ended", ()=>{ $("#note").classList.add("show"); setState(false); });
+audio.addEventListener("ended", ()=> setState(false));
 
 /* ---------- beat-reactive glow ---------- */
 let actx, an, data;
