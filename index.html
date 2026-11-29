@@ -34,9 +34,8 @@ html,body{height:100%;background:var(--ink);color:var(--bone);overflow:hidden;
     radial-gradient(120% 90% at 50% 50%, #0a0b14 0%, var(--ink) 70%);}
 .bg::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.85) 100%);}
-.grain{position:fixed;inset:-50%;z-index:6;pointer-events:none;opacity:.07;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation:grain 1s steps(6) infinite}
+.grain{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 #hearts{position:fixed;inset:0;z-index:1;pointer-events:none}
 
@@ -54,21 +53,20 @@ html,body{height:100%;background:var(--ink);color:var(--bone);overflow:hidden;
 .tilt{position:relative;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-14deg) rotateZ(-4deg)}
 .ring{position:absolute;left:0;top:0;transform-style:preserve-3d;animation:spin 60s linear infinite}
 .ring.b{animation:spinb 85s linear infinite}
-.ring.paused,.stage:hover .ring{animation-play-state:paused}
+.ring{will-change:transform}
+.ring.paused{animation-play-state:paused}
 @keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 @keyframes spinb{from{transform:translateY(var(--lift)) rotateY(360deg)}to{transform:translateY(var(--lift)) rotateY(0)}}
 
 .card{position:absolute;left:0;top:0;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2);
   transform:rotateY(var(--a)) translateZ(var(--r)) translateY(var(--y));
   border-radius:14px;overflow:hidden;cursor:pointer;background:#111;
-  box-shadow:0 0 0 1px rgba(216,207,196,.12), 0 18px 50px rgba(0,0,0,.7), 0 0 34px rgba(255,92,154,.10);
-  transition:box-shadow .3s, filter .3s;filter:saturate(.85) contrast(1.05);
+  box-shadow:0 0 0 1px rgba(216,207,196,.14), 0 10px 26px rgba(0,0,0,.55);
   backface-visibility:visible}
 .card img,.card video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg, rgba(28,42,74,.0) 50%, rgba(5,5,9,.55));mix-blend-mode:multiply}
-.card:hover{filter:saturate(1.1) contrast(1.05) brightness(1.1);
-  box-shadow:0 0 0 1px rgba(255,92,154,.6), 0 18px 50px rgba(0,0,0,.7), 0 0 50px rgba(255,92,154,.45)}
+  background:linear-gradient(180deg, rgba(5,5,9,0) 55%, rgba(5,5,9,.35));border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,92,154,0);transition:box-shadow .2s}
+.card:hover::after{box-shadow:inset 0 0 0 2px rgba(255,92,154,.8)}
 .card .vid{position:absolute;right:8px;bottom:7px;font-size:10px;color:var(--bone);z-index:2;opacity:.8}
 
 /* ---------- center: the record player ---------- */
@@ -79,18 +77,19 @@ html,body{height:100%;background:var(--ink);color:var(--bone);overflow:hidden;
     radial-gradient(circle at 50% 50%, transparent 0 31%, rgba(255,255,255,.035) 31.5% 32%, transparent 32.5%),
     repeating-radial-gradient(circle at 50% 50%, #0b0b10 0 2px, #131320 2px 3px),
     #0b0b10;
-  box-shadow:0 0 0 1px rgba(216,207,196,.12), 0 0 calc(30px + var(--beat,0)*90px) rgba(255,92,154,calc(.25 + var(--beat,0)*.55)), 0 40px 90px rgba(0,0,0,.85);
-  transform:scale(calc(1 + var(--beat,0)*.035));transition:box-shadow .08s linear}
+  box-shadow:0 0 0 1px rgba(216,207,196,.12), 0 0 40px rgba(255,92,154,.25), 0 30px 70px rgba(0,0,0,.8)}
+.glow{position:absolute;width:calc(var(--R)*1.15);height:calc(var(--R)*1.15);left:calc(var(--R)*-.575);top:calc(var(--R)*-.575);border-radius:50%;pointer-events:none;opacity:0;will-change:opacity,transform;
+  background:radial-gradient(closest-side, rgba(255,92,154,.55), rgba(179,18,58,.25) 55%, transparent 72%)}
 .disc::before{content:"";position:absolute;inset:0;border-radius:50%;
   background:conic-gradient(from 210deg, transparent 0 20%, rgba(109,127,166,.25) 26%, transparent 32% 70%, rgba(179,18,58,.22) 76%, transparent 82%)}
 .label{position:relative;width:46%;height:46%;border-radius:50%;overflow:hidden;
   box-shadow:0 0 0 2px #050509, 0 0 0 3px rgba(216,207,196,.25)}
-.label img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.label img{width:100%;height:100%;object-fit:cover}
 .spinning .label{animation:rec 4s linear infinite}
 @keyframes rec{to{transform:rotate(360deg)}}
 .label::after{content:"";position:absolute;left:50%;top:50%;width:9%;height:9%;margin:-4.5% 0 0 -4.5%;border-radius:50%;background:var(--ink);box-shadow:0 0 0 1px rgba(216,207,196,.3)}
 .play{position:absolute;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
-  background:rgba(5,5,9,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  background:rgba(5,5,9,.75);
   box-shadow:0 0 0 1px rgba(255,92,154,.5), 0 0 24px rgba(255,92,154,.35);transition:opacity .3s, transform .2s}
 .disc:hover .play{transform:scale(1.07)}
 .spinning .play{opacity:0}
@@ -146,7 +145,7 @@ html,body{height:100%;background:var(--ink);color:var(--bone);overflow:hidden;
   .hud{bottom:max(4vh,30px)}
   .wave{height:34px}
 }
-@media (prefers-reduced-motion:reduce){.ring,.ring.b,.grain{animation:none}}
+@media (prefers-reduced-motion:reduce){.ring,.ring.b{animation:none}}
 </style>
 </head>
 <body>
@@ -163,6 +162,7 @@ html,body{height:100%;background:var(--ink);color:var(--bone);overflow:hidden;
     <div class="ring a" id="ringA"></div>
     <div class="ring b" id="ringB"></div>
     <div class="core">
+      <div class="glow" id="glow"></div>
       <div class="disc" id="disc" title="играть / пауза">
         <div class="label"><img src="m/026.jpg" alt=""></div>
         <div class="play" id="playBtn"><svg viewBox="0 0 24 24" id="playIco"><path d="M8 5v14l11-7z"/></svg></div>
@@ -214,7 +214,7 @@ function build(){
       const h = w*1.32;
       el.style.cssText = `--w:${w}px;--h:${h}px;--a:${i*360/list.length}deg;--r:${radius}px;--y:${(i%2?1:-1)*yJitter}px`;
       el.innerHTML = isV
-        ? `<video src="m/${f}.mp4" poster="m/${f}.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="vid">▶ видео</span>`
+        ? `<img src="m/${f}.jpg" alt="" decoding="async"><span class="vid">▶ видео</span>`
         : `<img src="m/${f}.jpg" alt="" loading="lazy" decoding="async">`;
       el.onclick = e => { e.stopPropagation(); openLB(MEDIA.indexOf(id)); };
       ring.appendChild(el);
@@ -274,7 +274,7 @@ function initAudio(){
     data = new Uint8Array(an.frequencyBinCount);
   }catch(e){ actx = null; }
 }
-let beat = 0;
+let beat = 0, lastB = -1; const glow = $("#glow");
 function loop(){
   if (an && !audio.paused){
     an.getByteFrequencyData(data);
@@ -282,7 +282,7 @@ function loop(){
     const v = Math.max(0, (s/9 - 140) / 115);
     beat += (v - beat) * .35;
   } else beat *= .9;
-  disc.style.setProperty("--beat", beat.toFixed(3));
+  if (Math.abs(beat - lastB) > .01) { lastB = beat; glow.style.opacity = Math.min(1, beat*1.4).toFixed(2); glow.style.transform = `scale(${(1+beat*.12).toFixed(3)})`; }
   requestAnimationFrame(loop);
 }
 loop();
@@ -324,15 +324,18 @@ lb.addEventListener("touchend",e=>{ const d=e.changedTouches[0].clientX-tx; if(M
 
 /* ---------- floating hearts ---------- */
 const cv = $("#hearts"), cx = cv.getContext("2d"); let W,H,parts=[];
-function rs(){ W=cv.width=innerWidth*devicePixelRatio; H=cv.height=innerHeight*devicePixelRatio; }
+const DPR = Math.min(devicePixelRatio||1, 1.5);
+function rs(){ W=cv.width=innerWidth*DPR; H=cv.height=innerHeight*DPR; }
 rs(); addEventListener("resize", rs);
 const PIC = new Image(); PIC.src = "m/pair.jpg";
-function pic(x,y,s){ if(!PIC.complete||!PIC.naturalWidth) return; const w=s*.78, h=s, r=s*.12;
-  cx.save(); cx.beginPath(); cx.roundRect ? cx.roundRect(x-w/2,y,w,h,r) : cx.rect(x-w/2,y,w,h); cx.clip();
-  cx.drawImage(PIC,x-w/2,y,w,h); cx.restore();
-  cx.strokeStyle='rgba(255,170,200,.55)'; cx.lineWidth=Math.max(1,s*.04); cx.beginPath(); cx.roundRect ? cx.roundRect(x-w/2,y,w,h,r) : cx.rect(x-w/2,y,w,h); cx.stroke(); }
+let SPR = null;
+PIC.onload = () => { const w=78,h=100,r=12; const c=document.createElement("canvas"); c.width=w; c.height=h; const g=c.getContext("2d");
+  g.beginPath(); g.roundRect ? g.roundRect(1,1,w-2,h-2,r) : g.rect(1,1,w-2,h-2); g.save(); g.clip(); g.drawImage(PIC,0,0,w,h); g.restore();
+  g.strokeStyle="rgba(255,170,200,.6)"; g.lineWidth=2; g.stroke(); SPR=c; };
+if (PIC.complete && PIC.naturalWidth) PIC.onload();
+function pic(x,y,s){ if(SPR) cx.drawImage(SPR, x-s*.39, y, s*.78, s); }
 function spawn(x,y,burst){
-  const d = devicePixelRatio;
+  const d = DPR;
   parts.push({x:x??Math.random()*W, y:y??H+20*d, s:(6+Math.random()*14)*d,
     vx:(Math.random()-.5)*(burst?6:.4)*d, vy:-(burst?2+Math.random()*5:.4+Math.random()*.8)*d,
     a:burst?1:.45+Math.random()*.4, life:burst?90:9999});
@@ -350,6 +353,22 @@ let t=0;
   }
   requestAnimationFrame(tick);
 })();
+/* ---------- debug: #fps shows a frame counter and skips the intro ---------- */
+if (location.hash.startsWith("#fps")) {
+  const H = location.hash;
+  if (H.includes("novid")) document.querySelectorAll(".card video").forEach(v=>{ v.pause(); v.removeAttribute("autoplay"); });
+  if (H.includes("nocv")) document.querySelector("#hearts").style.display = "none";
+  if (H.includes("nosh")) { const st=document.createElement("style"); st.textContent=".card{box-shadow:none!important}.card::after{display:none}"; document.head.appendChild(st); }
+  if (H.includes("nogr")) document.querySelector(".grain").style.display = "none";
+  $("#intro").classList.add("gone");
+  const box = document.createElement("div");
+  box.style.cssText = "position:fixed;left:10px;top:10px;z-index:99;font:600 22px monospace;color:#0f0;background:#000;padding:6px 10px";
+  document.body.appendChild(box);
+  let f = 0, t0 = performance.now(), worst = 0, prev = t0;
+  (function fr(now){ f++; worst = Math.max(worst, now - prev); prev = now;
+    if (now - t0 >= 1000) { box.textContent = `${Math.round(f*1000/(now-t0))} fps · max ${worst.toFixed(0)}ms`; f = 0; t0 = now; worst = 0; }
+    requestAnimationFrame(fr); })(t0);
+}
 </script>
 </body>
 </html>
